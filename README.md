@@ -2,6 +2,9 @@
 
 **See what is inside an EXE or DLL, right in the preview pane of Windows Explorer.**
 
+<img width="1920" height="1047" alt="2026-12-25_171119" src="https://github.com/user-attachments/assets/6cf98aa9-88ea-461c-9af2-08b102016c6a" />
+
+
 Select a program file and PEHandler shows how it is built: architecture, security features, sections, imports, exports, version, manifest, .NET data, hashes and the digital signature. No window to open, nothing to start.
 
 A program file is like a sealed parcel. PEHandler reads the label, the customs form and the seal. It never opens the parcel: the file is only read, never loaded or run.
