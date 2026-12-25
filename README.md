@@ -37,10 +37,11 @@ Tabs without content are left out.
 |---|---|
 | **Overview** | Kind of file, architecture, build date, entry point, entropy, appended data; security features (ASLR, DEP, Control Flow Guard, SafeSEH, stack cookies, CET, requested admin rights); MD5, SHA-1, SHA-256, Imphash, Authentihash; signature status; hints about packers, installers and unusual structure |
 | **Headers** | DOS, COFF and optional header, data directories, relocations, load configuration, TLS, debug directory, Rich header |
-| **Sections** | Addresses, sizes, access rights and entropy |
+| **Sections** | A bar that shows how the file is laid out; addresses, sizes, access rights and entropy |
 | **Imports** | Functions grouped by DLL, including delay-loaded ones |
 | **Exports** | Ordinals, names and forwarders |
 | **Resources** | Types, count and size |
+| **Icons** | Every icon as a picture, with its sizes and colour depth |
 | **Version** | Version information of the file |
 | **Manifest** | Summary and the full XML |
 | **.NET** | Runtime, target framework, platform, assembly, references |
@@ -52,12 +53,15 @@ A hint is a fact worth a look, not a verdict. Many harmless installers are packe
 
 | Key | Action |
 |---|---|
+| <kbd>Ctrl</kbd>+<kbd>F</kbd> | Find in all tabs; every tab shows its number of hits, <kbd>Esc</kbd> closes the search |
+| <kbd>Ctrl</kbd>+mouse wheel, <kbd>Ctrl</kbd>+<kbd>+</kbd> / <kbd>-</kbd> | Larger or smaller text, <kbd>Ctrl</kbd>+<kbd>0</kbd> for the default size |
+| Click on a heading, <kbd>←</kbd> / <kbd>→</kbd> | Collapse or expand the group |
 | <kbd>Ctrl</kbd>+<kbd>C</kbd> | Copy the selected rows |
 | <kbd>Ctrl</kbd>+<kbd>A</kbd> | Select all rows |
 | <kbd>Ctrl</kbd>+<kbd>Tab</kbd>, <kbd>Ctrl</kbd>+<kbd>PgUp</kbd> / <kbd>PgDn</kbd> | Switch tabs |
 | Click on a column header | Sort sections, imports, exports or resources |
 
-The colours follow the host program or the light and dark setting of Windows.
+Searching, text size and collapsing all groups are also in the context menu (right click). The colours follow the host program or the light and dark setting of Windows.
 
 ### File types
 
@@ -67,8 +71,8 @@ The colours follow the host program or the light and dark setting of Windows.
 
 - **No network.** Hashes and signatures are computed locally. Nothing is uploaded or looked up.
 - **No administrator rights.** All registry entries are in `HKEY_CURRENT_USER`: the handler itself, its entry in the list of preview handlers and one entry per file type under `SystemFileAssociations`. What happens when you double-click a file is not changed.
-- **No log and no settings file.**
-- **One temporary copy.** Explorer and Everything hand over the content of a file without its path, but Windows needs a real file to check a signature. PEHandler then writes a copy to `AppData\LocalLow\PEHandler\tmp`, checks it and deletes it at once. The copy is as large as the file; if less than 1 GB would stay free on the disk, the signature is not checked.
+- **No log, one setting.** Only if you change the text size, it is saved in `AppData\LocalLow\PEHandler\PEHandler.ini`.
+- **One temporary copy.** Explorer and Everything hand over the content of a file without its path, but Windows needs a real file to check a signature. If the file carries a signature or a Windows catalog lists it, PEHandler writes a copy to `AppData\LocalLow\PEHandler\tmp`, checks it and deletes it at once. The copy is as large as the file; if less than 1 GB would stay free on the disk, the signature is not checked.
 - **Clean removal.** `Uninstall.cmd` removes the registry entries and that folder.
 
 The DLLs use only parts of Windows itself, with no framework and no runtime to install. They have no digital signature, because a certificate costs money every year. If you prefer not to trust a finished file, build it yourself, see below.
@@ -108,4 +112,4 @@ Bug reports, ideas and pull requests are welcome. For a file that is shown wrong
 
 [MIT](LICENSE). You may use, change and share PEHandler, also commercially, as long as the copyright notice stays with it. Parts of other projects are listed in [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt).
 
-Version 1.0.0 · MIT License · B.D. ([Native2904](https://github.com/Native2904))
+Version 1.1.0 · MIT License · B.D. ([Native2904](https://github.com/Native2904))
