@@ -9,6 +9,16 @@ Select a program file and PEHandler shows how it is built: architecture, securit
 
 A program file is like a sealed parcel. PEHandler reads the label, the customs form and the seal. It never opens the parcel: the file is only read, never loaded or run.
 
+## Why PEHandler?
+
+- Instant access to PE file information in the preview pane.
+- No separate application to launch.
+- No administrator rights required.
+- No additional runtime or framework required.
+- No internet connection or uploads.
+- Does not execute or modify the inspected file.
+- Clean uninstall.
+
 ## Where it works
 
 PEHandler is a standard Windows preview handler, so it works in programs that support those. It was tested on Windows 11 with:
@@ -20,16 +30,6 @@ PEHandler is a standard Windows preview handler, so it works in programs that su
 | XYplorer | Preview panel and floating preview |
 
 The package contains two DLLs: `PEHandler.dll` for 64-bit programs and `PEHandler32.dll` for 32-bit programs. `Install.cmd` registers both.
-
-## Why PEHandler?
-
-- Instant access to PE file information in the preview pane.
-- No separate application to launch.
-- No administrator rights required.
-- No additional runtime or framework required.
-- No internet connection or uploads.
-- Does not execute or modify the inspected file.
-- Clean uninstall.
 
 ## What it shows
 
