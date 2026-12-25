@@ -21,6 +21,16 @@ PEHandler is a standard Windows preview handler, so it works in programs that su
 
 The package contains two DLLs: `PEHandler.dll` for 64-bit programs and `PEHandler32.dll` for 32-bit programs. `Install.cmd` registers both.
 
+## Why PEHandler?
+
+- Instant access to PE file information in the preview pane.
+- No separate application to launch.
+- No administrator rights required.
+- No additional runtime or framework required.
+- No internet connection or uploads.
+- Does not execute or modify the inspected file.
+- Clean uninstall.
+
 ## Installation
 
 1. Download the ZIP. Before you unpack it, right-click it, choose **Properties**, tick **Unblock** and confirm. Windows otherwise marks every unpacked file as "from the internet".
