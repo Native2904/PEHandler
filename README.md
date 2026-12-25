@@ -31,17 +31,6 @@ The package contains two DLLs: `PEHandler.dll` for 64-bit programs and `PEHandle
 - Does not execute or modify the inspected file.
 - Clean uninstall.
 
-## Installation
-
-1. Download the ZIP. Before you unpack it, right-click it, choose **Properties**, tick **Unblock** and confirm. Windows otherwise marks every unpacked file as "from the internet".
-2. Unpack it to a folder where it can stay. Windows loads the DLLs from there.
-3. Run `Install.cmd`. It needs no administrator rights.
-4. Close and reopen Explorer windows that were already open.
-
-**Moved the folder?** Run `Install.cmd` again from the new place.
-
-**Uninstall:** run `Uninstall.cmd`, then delete the folder. If Windows says that a DLL is still in use, close the program that shows previews and try again.
-
 ## What it shows
 
 Tabs without content are left out.
@@ -89,6 +78,17 @@ Searching, text size and collapsing all groups are also in the context menu (rig
 - **Clean removal.** `Uninstall.cmd` removes the registry entries and that folder.
 
 The DLLs use only parts of Windows itself, with no framework and no runtime to install. They have no digital signature, because a certificate costs money every year. If you prefer not to trust a finished file, build it yourself, see below.
+
+## Installation
+
+1. Download the ZIP. Before you unpack it, right-click it, choose **Properties**, tick **Unblock** and confirm. Windows otherwise marks every unpacked file as "from the internet".
+2. Unpack it to a folder where it can stay. Windows loads the DLLs from there.
+3. Run `Install.cmd`. It needs no administrator rights.
+4. Close and reopen Explorer windows that were already open.
+
+**Moved the folder?** Run `Install.cmd` again from the new place.
+
+**Uninstall:** run `Uninstall.cmd`, then delete the folder. If Windows says that a DLL is still in use, close the program that shows previews and try again.
 
 ## Limits
 
